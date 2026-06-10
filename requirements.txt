@@ -1,0 +1,21 @@
+# ---- AUTOMATION & BROWSER CONTROL ----
+playwright==1.49.0      # Thư viện Automation thế hệ mới, nhanh và mượt hơn Selenium
+selenium==4.27.0        # Thư viện Automation quốc dân (để phòng khi bạn quen dùng Selenium)
+selenium-stealth==1.0.6 # Giúp Selenium ẩn danh, vượt qua các hệ thống quét bot cơ bản
+
+# ---- HTTP REQUESTS & API ----
+requests==2.32.3        # Gửi HTTP request (để gọi API dịch vụ Captcha, OTP Mail)
+httpx==0.28.0           # Thư viện gửi request bất đồng bộ (Async), tối ưu khi chạy đa luồng
+
+# ---- CONFIG & ENVIRONMENT VARIABLES ----
+python-dotenv==1.0.1    # Đọc cấu hình bảo mật từ file .env (API Keys, Passwords)
+pydantic==2.10.0        # Validate và quản lý cấu hình dữ liệu đầu vào chuẩn hóa
+
+# ---- LOGGING & UTILS ----
+loguru==0.7.2           # Ghi log chuyên nghiệp, tự động chia file log theo ngày, màu sắc đẹp
+pysocks==1.7.1          # Hỗ trợ kết nối, định tuyến proxy (HTTP/SOCKS5) cho Requests
+fake-useragent==1.5.1   # Tự động tạo ngẫu nhiên User-Agent để fake trình duyệt
+
+# ---- ASYNC & MULTI-TASKING ----
+asyncio==3.4.3          # Xử lý bất đồng bộ, cực kỳ quan trọng nếu dùng Playwright Async
+flet==0.15.0            # Thư viện xây dựng ứng dụng GUI đa nền tảng
