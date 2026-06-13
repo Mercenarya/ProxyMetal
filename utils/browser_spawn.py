@@ -34,7 +34,9 @@ class RegProxy:
                 'https': f'https://{self.username}:{self.password}@{self.addr}:{self.port}'
             }
         }
-        
+
+
+
 '''Proxy Registration Function'''
 def proxy_registration(data:dict):
     proxy = RegProxy(
@@ -61,21 +63,21 @@ def proxy_registration(data:dict):
     print(proxy.get_proxy_info())
     driver.quit()
     
-def input_proxy():
-    addr = input("Enter Proxy Address: ")
-    port = input("Enter Proxy Port: ")
-    username = input("Enter Proxy Username: ")
-    password = input("Enter Proxy Password: ")
+# def input_proxy():
+#     addr = input("Enter Proxy Address: ")
+#     port = input("Enter Proxy Port: ")
+#     username = input("Enter Proxy Username: ")
+#     password = input("Enter Proxy Password: ")
     
-    proxy_data = {
-        "addr": addr,
-        "port": port,
-        "username": username,
-        "password": password
-    }
+#     proxy_data = {
+#         "addr": addr,
+#         "port": port,
+#         "username": username,
+#         "password": password
+#     }
     
-    proxy_registration(proxy_data)
-    return 'Proxy Registration Complete!'
+#     proxy_registration(proxy_data)
+#     return 'Proxy Registration Complete!'
     
 
 # if __name__ == "__main__":

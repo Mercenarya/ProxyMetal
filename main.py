@@ -122,7 +122,17 @@ def create_profile_threads(page:ft.Page = None):
             generate_profile_data, profile=str(prf_name.value), delay=1),
         width=250, height=45
     )
+    status_text = ft.Text()
     
+    def proxy_approvement(e=None):
+        try:
+            if os.path.exists():
+                pass
+            else:
+                status_text.value = "Không tìm thấy đường dẫn danh sách dữ liệu Proxy"
+        except Exception as error:
+            status_text.value = f"An error occurred: {error}"
+    prx_bttn = ft.ElevatedButton("Tích hợp Proxy",on_click=proxy_approvement)
     return ft.Column(
         [
             num,

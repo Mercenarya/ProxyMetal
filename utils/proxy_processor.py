@@ -2,6 +2,7 @@ import pandas as pd
 import time
 import numpy as np
 import os,sys
+import random
 
 CURRENT = os.path.abspath(os.path.dirname(__file__))
 ROOT = os.path.join(CURRENT, '..')
@@ -30,6 +31,27 @@ def generate_proxy_data_directory(proxy_directory:str):
     except Exception as error:
         print(f"Error Generating Proxy Data: {error}")
         return None
+    
+    
+# tính năng - lấy dữ liệu proxy ngẫu nhiên
+def random_proxy_data(filename:str):
+    try:
+        if os.path.exists(filename):
+            df = pd.read_csv(filename)
+            random_data = df.sample()
+            addr = random_data.iloc[0]
+            port = random_data.iloc[0]
+            username = random_data.iloc[0]
+            password = random_data.iloc[0]
+            return addr,port,username,password
+        else:
+            return f'Không tìm thấy đường đẫn dữ liệu danh sách Proxy'
+        
+    except Exception as error:
+        return {
+            'error':str(error)
+        }
+
 
 # set up proxy data list
 def input_proxy(proxy_directory:str):
@@ -66,9 +88,16 @@ def input_proxy(proxy_directory:str):
         print(f"Error Inputting Proxy Data: {error}")
         # return None
     
-# if __name__ == "__main__":
-#     proxy_directory = os.path.join(ROOT,"proxy_data")
-#     data_csv = generate_proxy_data_directory(proxy_directory)
+if __name__ == "__main__":
+    proxy_directory = os.path.join(ROOT,"proxy_data")
+    data_csv = generate_proxy_data_directory(proxy_directory)
+    addr,port,username,password = random_proxy_data(data_csv)
+    print({
+        "addr":addr,
+        "port":port,
+        "username":username,
+        "password":password
+    })
 #     print(data_csv)
 #     time.sleep(2)
 #     print(input_proxy(data_csv))
